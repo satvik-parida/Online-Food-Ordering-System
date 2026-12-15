@@ -1,20 +1,17 @@
 import java.util.ArrayList;
-import java.util.List;
 
 public class FoodOrder {
-    private final int orderId;
-    private final List<FoodItem> items;
-    private final double total;
+    private int orderId;
+    private ArrayList<FoodItem> items;
+    private double total = 0;
 
-    public FoodOrder(int orderId, List<FoodItem> items) {
+    public FoodOrder(int orderId, ArrayList<FoodItem> cart) {
         this.orderId = orderId;
-        this.items = new ArrayList<>(items);
-        double sum = 0;
-        for (FoodItem item : this.items) sum += item.getPrice();
-        this.total = sum;
+        this.items = new ArrayList<>(cart);          // copy, so clearing the cart is safe
+        for (FoodItem f : items) total += f.getPrice();
     }
 
     public int getOrderId() { return orderId; }
-    public List<FoodItem> getItems() { return items; }
+    public ArrayList<FoodItem> getItems() { return items; }
     public double getTotal() { return total; }
 }
